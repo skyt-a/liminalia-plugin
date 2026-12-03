@@ -6,7 +6,7 @@
 
 | プラグイン | 分類 | 主な用途 |
 | --- | --- | --- |
-| [探索・図鑑・HUD パック](plugins/std-adventure) | ゲーム進行 | `@investigate`、`@map-choice`、`@codex`、`@hud-button`、`@hud-text` |
+| [探索・図鑑・HUD パック](plugins/std-adventure) | ゲーム進行 | `@investigate`、`@map-choice`、`@archive`、`@hud-button`、`@hud-text` |
 | [高度演出・漫画エフェクトパック](plugins/std-fx) | 演出 | `@lighting`、`@particles`、`@speedlines`、`@burst`、`@emote`、`@effect`、`@flipbook` |
 | [チャット風・HTML 表現パック](plugins/std-ui-modes) | 演出 | `@chat-open`、`@chat`、`@html`、`@layer-text`、`@motion-text` |
 | [シネマティック演出パック](plugins/std-cinematic) | 演出 | `@staff-roll`、`@chapter-card`、`@keyframe`、`@layer-camera`、`@chara-move` |

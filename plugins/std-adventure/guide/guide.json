@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": {
     "ja": "探索・図鑑・HUD パック",
-    "en": "Adventure, Codex and HUD Pack"
+    "en": "Adventure, Archive and HUD Pack"
   },
   "caption": {
     "ja": "背景をクリックして手がかりを調べる",
@@ -48,11 +48,11 @@
     {
       "title": {
         "ja": "図鑑と HUD",
-        "en": "Codex and HUD"
+        "en": "Archive and HUD"
       },
       "body": {
         "ja": "集めた手がかりや人物を図鑑で読み返せます。プレイ中に出したままにするボタンや文字も置けます",
-        "en": "Players can reread clues and characters in the codex. You can also keep buttons and text on screen during play"
+        "en": "Players can reread clues and characters in the archive. You can also keep buttons and text on screen during play"
       }
     }
   ],
@@ -84,16 +84,16 @@
       "code": "@investigate room"
     },
     {
-      "id": "codex",
+      "id": "archive",
       "kind": "view",
-      "view": "data-codex",
+      "view": "data-archive",
       "title": {
         "ja": "図鑑を作る",
-        "en": "Make a codex"
+        "en": "Make an archive"
       },
       "body": {
-        "ja": "「データ」の「図鑑」で項目を作り、@codex-unlock で開きます",
-        "en": "Make entries in Data > Codex and unlock them with @codex-unlock"
+        "ja": "「データ」の「図鑑」で項目を作り、@archive-unlock で開きます",
+        "en": "Make entries in Data > Archive and unlock them with @archive-unlock"
       }
     }
   ],
@@ -108,10 +108,10 @@
       "name": "@map-choice"
     },
     {
-      "name": "@codex"
+      "name": "@archive"
     },
     {
-      "name": "@codex-unlock"
+      "name": "@archive-unlock"
     },
     {
       "name": "@hud-button"
@@ -122,6 +122,6 @@
   ],
   "data": [
     "data/investigation.json",
-    "data/codex.json"
+    "data/archive.json"
   ]
 }

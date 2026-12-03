@@ -1,14 +1,14 @@
 # liminalia-std-adventure（探索・図鑑・HUD パック）
 
-探索パート（@investigate）、マップ選択（@map-choice）、図鑑（@codex）、常設 HUD（@hud-button / @hud-text）を有効化する公式プラグイン。
+探索パート（@investigate）、マップ選択（@map-choice）、図鑑（@archive）、常設 HUD（@hud-button / @hud-text）を有効化する公式プラグイン。
 
 ## 提供するコマンド
 
 - `@investigate`
 - `@investigate-reset`
 - `@map-choice`
-- `@codex`
-- `@codex-unlock`
+- `@archive`
+- `@archive-unlock`
 - `@hud-button`
 - `@hud-button-off`
 - `@hud-text`
