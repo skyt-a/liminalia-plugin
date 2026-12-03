@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "title": {
+    "ja": "TyranoScript への書き戻し",
+    "en": "TyranoScript Backport"
+  },
+  "caption": {
+    "ja": "編集した台詞を元の .ks に書き戻す",
+    "en": "Write edited dialogue back to the original .ks file"
+  },
+  "images": [
+    {
+      "file": "images/overview.webp",
+      "caption": {
+        "ja": "編集した台詞を元の .ks に書き戻す",
+        "en": "Write edited dialogue back to the original .ks file"
+      }
+    },
+    {
+      "file": "images/getting-started.webp",
+      "caption": {
+        "ja": "Studio のはじめに",
+        "en": "Getting started in Studio"
+      }
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "ja": ".lim の変更を .ks に書き戻す",
+        "en": "Write .lim edits back to .ks"
+      },
+      "body": {
+        "ja": "本文、話者、コマンドのパラメータ、ラベル、選択肢などの変更を、元の .ks の書き方に合わせて書き戻します。変わっていないところは一字一句そのままです",
+        "en": "Changes to text, speakers, command parameters, labels, choices and more are written back in the style of the original .ks. Unchanged parts stay exactly as they were"
+      }
+    },
+    {
+      "title": {
+        "ja": "書き戻した結果を確認",
+        "en": "Verify the result"
+      },
+      "body": {
+        "ja": "書き戻した .ks を再インポートして今の .lim と比べ、違うところと書き戻せなかった箇所をレポートに出します",
+        "en": "The backported .ks files are imported again and compared with your current .lim. Differences and anything that could not be backported go into the report"
+      }
+    },
+    {
+      "title": {
+        "ja": "確認してから書き込む",
+        "en": "Write only after the check"
+      },
+      "body": {
+        "ja": "--write を付けたときだけ、インポート元に書き込みます。書き戻せなかった箇所があるときは書き込まず、TyranoScript 側でも編集したファイルは上書きしません",
+        "en": "It writes into the original project only with --write. It does not write when something could not be backported, and it does not overwrite files you also edited in TyranoScript"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "base",
+      "kind": "cli",
+      "title": {
+        "ja": "書き戻しの基準を作る",
+        "en": "Make the base"
+      },
+      "body": {
+        "ja": "インポート元の TyranoScript のプロジェクトを再インポートして、書き戻しに使う基準をフォルダに作ります。.lim を編集し始める前に、一度だけ行います",
+        "en": "It imports the original TyranoScript project again and saves the base for backporting in a folder. Do this once, before you start editing the .lim files"
+      },
+      "code": "lim backport --make-base <基準のフォルダ> --tyrano <TyranoScript のプロジェクト>"
+    },
+    {
+      "id": "backport",
+      "kind": "cli",
+      "title": {
+        "ja": "書き戻して確認する",
+        "en": "Backport and verify"
+      },
+      "body": {
+        "ja": ".lim の変更を書き戻した .ks を .liminalia/backport/scenario に作り、再インポートして今の .lim と比べます。インポート元にはまだ書き込みません",
+        "en": "It writes the backported .ks files to .liminalia/backport/scenario, imports them again, and compares them with your current .lim. Nothing is written to the original project yet"
+      },
+      "code": "lim backport --base <基準のフォルダ>"
+    },
+    {
+      "id": "report",
+      "kind": "task",
+      "title": {
+        "ja": "レポートを確認する",
+        "en": "Check the report"
+      },
+      "body": {
+        "ja": "レポート（.liminalia/backport/backport-report.md）の「書き戻せなかった箇所」と、書き戻した .ks の変更を確認します",
+        "en": "Check the report at .liminalia/backport/backport-report.md for anything that could not be backported, and review the changes in the backported .ks files"
+      }
+    },
+    {
+      "id": "write",
+      "kind": "cli",
+      "title": {
+        "ja": "インポート元に書き込む",
+        "en": "Write to the original project"
+      },
+      "body": {
+        "ja": "書き戻した .ks を、インポート元の data/scenario に書き込みます。書き戻せなかった箇所があるときや、確認の結果が一致しないときは、何も書き込みません",
+        "en": "It writes the backported .ks files into data/scenario of the original project. If anything could not be backported or the check does not match, nothing is written"
+      },
+      "code": "lim backport --base <基準のフォルダ> --write"
+    }
+  ],
+  "notes": [
+    {
+      "title": {
+        "ja": "基準のフォルダ",
+        "en": "The base folder"
+      },
+      "body": {
+        "ja": "指定したフォルダは、中身を削除してから作り直されます。基準専用の新しいフォルダを指定し、プロジェクトと一緒に残しておきます。作り直すと、それまでの .lim の変更は書き戻しの対象から外れます",
+        "en": "The folder you give is emptied and made again, so use a new folder just for the base and keep it with the project. If you make the base again, earlier .lim edits are no longer backported"
+      }
+    },
+    {
+      "title": {
+        "ja": "書き戻せないもの",
+        "en": "What cannot be backported"
+      },
+      "body": {
+        "ja": "マクロ（@define）の追加や、@while などの TyranoScript に無い書き方は書き戻せません。レポートの「書き戻せなかった箇所」に出ます",
+        "en": "Adding macros (@define) and things TyranoScript does not have, such as @while, cannot be backported. They are listed in the report"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "name": "lim backport --make-base <基準のフォルダ> --tyrano <TyranoScript のプロジェクト>",
+      "summary": {
+        "ja": "書き戻しの基準を作る",
+        "en": "Make the base for backporting"
+      }
+    },
+    {
+      "name": "lim backport --base <基準のフォルダ>",
+      "summary": {
+        "ja": ".lim の変更を .ks に書き戻して確認する",
+        "en": "Backport .lim edits to .ks and verify them"
+      }
+    },
+    {
+      "name": "--tyrano",
+      "summary": {
+        "ja": "インポート元（省くと基準を作ったときのもの）",
+        "en": "The original TyranoScript project (default: the one used for the base)"
+      }
+    },
+    {
+      "name": "--out",
+      "summary": {
+        "ja": "書き戻した .ks を置くフォルダ（既定は .liminalia/backport/scenario）",
+        "en": "Folder for the backported .ks files (default: .liminalia/backport/scenario)"
+      }
+    },
+    {
+      "name": "--write",
+      "summary": {
+        "ja": "インポート元の data/scenario に書き込む",
+        "en": "Write into data/scenario of the original project"
+      }
+    },
+    {
+      "name": "--force",
+      "summary": {
+        "ja": "書き戻せなかった箇所があるときや、インポート元のファイルが基準から変わっているときも書き込む",
+        "en": "Write even if something could not be backported or the original files changed since the base"
+      }
+    }
+  ]
+}

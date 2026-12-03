@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "title": {
+    "ja": "Steam・itch.io 配信とパッチ",
+    "en": "Steam, itch.io Publishing and Patches"
+  },
+  "caption": {
+    "ja": "配信先の Steam App ID を設定する",
+    "en": "Set the Steam App ID for your release"
+  },
+  "images": [
+    {
+      "file": "images/overview.webp",
+      "caption": {
+        "ja": "配信先の Steam App ID を設定する",
+        "en": "Set the Steam App ID for your release"
+      }
+    },
+    {
+      "file": "images/getting-started.webp",
+      "caption": {
+        "ja": "Studio のはじめに",
+        "en": "Getting started in Studio"
+      }
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "ja": "Steam へのアップロード",
+        "en": "Upload to Steam"
+      },
+      "body": {
+        "ja": "lim publish steam で、書き出したデスクトップ版を steamcmd で Steam のデポにアップロードします。--dry-run で、アップロードするものを先に確認できます",
+        "en": "lim publish steam uploads your exported desktop builds to your Steam depots with steamcmd. Add --dry-run to see what will be uploaded first"
+      }
+    },
+    {
+      "title": {
+        "ja": "itch.io へのアップロード",
+        "en": "Upload to itch.io"
+      },
+      "body": {
+        "ja": "lim publish itch で、書き出したブラウザ版とデスクトップ版を butler で itch.io にアップロードします",
+        "en": "lim publish itch uploads your exported browser and desktop builds to itch.io with butler"
+      }
+    },
+    {
+      "title": {
+        "ja": "追加パック、パッチ、アップデート",
+        "en": "Packs, patches and updates"
+      },
+      "body": {
+        "ja": "lim pack で追加パックを、lim patch で前の書き出しとの差分からパッチを作ります。Steam 以外で配るデスクトップ版には、lim update-manifest でアップデート情報（update.json）を作り、lim update-key で作った鍵で署名できます",
+        "en": "lim pack builds expansion packs, and lim patch makes a patch from the differences with a previous export. For desktop builds sold outside Steam, lim update-manifest makes the update info (update.json), which you can sign with a key from lim update-key"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "steamworks",
+      "kind": "link",
+      "title": {
+        "ja": "Steamworks で App とデポを用意する",
+        "en": "Set up your app and depots in Steamworks"
+      },
+      "body": {
+        "ja": "Steamworks に App を登録し、「SteamPipe → デポ」で OS ごとのデポを作ります",
+        "en": "Register your app in Steamworks and create a depot for each OS under SteamPipe > Depots"
+      },
+      "url": "https://partner.steamgames.com/"
+    },
+    {
+      "id": "app-id",
+      "kind": "view",
+      "view": "project",
+      "title": {
+        "ja": "App ID とデポ ID を入力する",
+        "en": "Enter the App ID and depot IDs"
+      },
+      "body": {
+        "ja": "「プロジェクト設定」の「書き出し」で「ストア配信、署名、モバイル、Steam などの詳細設定」を開き、「Steam 連携」の「App ID」を入力します。入力すると「OS ごとのデポ ID」が表示されます",
+        "en": "In Project settings > Export, open \"Store, signing, mobile, Steam and advanced build settings\" and enter the App ID under Steam integration. \"Depot ID per OS\" then appears"
+      }
+    },
+    {
+      "id": "build",
+      "kind": "cli",
+      "title": {
+        "ja": "Steam 版を書き出す",
+        "en": "Export the Steam builds"
+      },
+      "body": {
+        "ja": "Steam 連携機能を入れて書き出します。出さない OS は外します。「アイコン（PNG）」が未設定か、ひな形の仮のアイコンのままだと止まります",
+        "en": "It exports with Steam integration. Leave out any OS you don't release on. The export stops if \"Icon (PNG)\" is not set or is still the placeholder icon from the template"
+      },
+      "code": "lim build mac,windows,linux"
+    },
+    {
+      "id": "dry-run",
+      "kind": "cli",
+      "title": {
+        "ja": "アップロードするものを確認",
+        "en": "Check what will be uploaded"
+      },
+      "body": {
+        "ja": "デポごとにアップロードするフォルダと、実行する steamcmd のコマンドを表示します。まだアップロードしません",
+        "en": "It shows the folder for each depot and the steamcmd command it will run. Nothing is uploaded yet"
+      },
+      "code": "lim publish steam --dry-run"
+    },
+    {
+      "id": "upload",
+      "kind": "cli",
+      "title": {
+        "ja": "Steam にアップロード",
+        "en": "Upload to Steam"
+      },
+      "body": {
+        "ja": "Steamworks SDK の tools/ContentBuilder にある steamcmd を使います。場所は環境変数 LIMINALIA_STEAMCMD か PATH で指定します。パスワードと Steam Guard のコードは steamcmd に入力します",
+        "en": "It uses steamcmd from tools/ContentBuilder in the Steamworks SDK. Point to it with the LIMINALIA_STEAMCMD environment variable or your PATH. Type your password and Steam Guard code into steamcmd"
+      },
+      "code": "lim publish steam --login <アカウント名>"
+    }
+  ],
+  "links": [
+    {
+      "title": {
+        "ja": "Steamworks",
+        "en": "Steamworks"
+      },
+      "url": "https://partner.steamgames.com/"
+    },
+    {
+      "title": {
+        "ja": "butler（itch.io）",
+        "en": "butler (itch.io)"
+      },
+      "url": "https://itchio.itch.io/butler"
+    }
+  ],
+  "notes": [
+    {
+      "title": {
+        "ja": "Steam で公開するとき",
+        "en": "Making the build live on Steam"
+      },
+      "body": {
+        "ja": "アップロードしただけでは公開しません。Steamworks の「SteamPipe → ビルド」でブランチに設定するか、--branch でブランチを指定します。default のブランチは steamcmd から公開できません",
+        "en": "Uploading alone doesn't make the build live. Set it live on a branch under SteamPipe > Builds in Steamworks, or name a branch with --branch. The default branch can't be set live from steamcmd"
+      }
+    },
+    {
+      "title": {
+        "ja": "itch.io に出すとき",
+        "en": "Publishing to itch.io"
+      },
+      "body": {
+        "ja": "butler をインストールし、butler login でログインしてから lim publish itch でアップロードします。アップロード先は、ゲームのページの URL の「ユーザー名/ゲーム名」を --target か liminalia.json の build.itch.target に書きます",
+        "en": "Install butler and log in with butler login, then upload with lim publish itch. Set the destination as user/game from your game page URL, with --target or build.itch.target in liminalia.json"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "name": "lim publish steam",
+      "summary": {
+        "ja": "書き出したデスクトップ版を Steam にアップロードする",
+        "en": "Upload exported desktop builds to Steam"
+      }
+    },
+    {
+      "name": "lim publish itch",
+      "summary": {
+        "ja": "書き出したゲームを itch.io にアップロードする",
+        "en": "Upload exported builds to itch.io"
+      }
+    },
+    {
+      "name": "--dry-run",
+      "summary": {
+        "ja": "アップロードせずに、アップロードするものとコマンドを表示する",
+        "en": "Show what would be uploaded and the command, without uploading"
+      }
+    },
+    {
+      "name": "--branch <名前>",
+      "summary": {
+        "ja": "アップロードしたあと、そのブランチで公開する（Steam）",
+        "en": "Set the build live on that branch after uploading (Steam)"
+      }
+    },
+    {
+      "name": "lim pack <パックのフォルダ>",
+      "summary": {
+        "ja": "追加パックを書き出す",
+        "en": "Build an expansion pack"
+      }
+    },
+    {
+      "name": "lim patch --base <前の書き出し>",
+      "summary": {
+        "ja": "前の書き出しとの差分からパッチを作る",
+        "en": "Make a patch from the differences with a previous export"
+      }
+    },
+    {
+      "name": "lim update-manifest --base-url <URL>",
+      "summary": {
+        "ja": "デスクトップ版のアップデート情報（update.json）と配るファイルを作る",
+        "en": "Make the desktop update info (update.json) and the files to distribute"
+      }
+    },
+    {
+      "name": "lim update-key",
+      "summary": {
+        "ja": "アップデート情報に署名する鍵を作る",
+        "en": "Create the key pair for signing the update info"
+      }
+    }
+  ]
+}

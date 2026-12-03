@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "title": {
+    "ja": "タイムライン編集",
+    "en": "Timeline Editor"
+  },
+  "caption": {
+    "ja": "立ち絵や音の開始位置をドラッグで調整",
+    "en": "Drag sprite and audio clips to adjust their timing"
+  },
+  "images": [
+    {
+      "file": "images/overview.webp",
+      "caption": {
+        "ja": "立ち絵や音の開始位置をドラッグで調整",
+        "en": "Drag sprite and audio clips to adjust their timing"
+      }
+    },
+    {
+      "file": "images/step-open.webp",
+      "caption": {
+        "ja": "タイムラインの画面",
+        "en": "The Timeline screen"
+      }
+    },
+    {
+      "file": "images/getting-started.webp",
+      "caption": {
+        "ja": "Studio のはじめに",
+        "en": "Getting started in Studio"
+      }
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "ja": "演出を帯で見る",
+        "en": "See effects as clips"
+      },
+      "body": {
+        "ja": "シナリオで選んでいるページの立ち絵、背景、音などの演出を、時間軸の上の帯で並べます",
+        "en": "Shows the sprites, backgrounds, sounds and other effects on the selected page as clips on a time axis"
+      },
+      "image": "images/step-open.webp"
+    },
+    {
+      "title": {
+        "ja": "ドラッグで調整",
+        "en": "Adjust by dragging"
+      },
+      "body": {
+        "ja": "帯の長さや始まる時刻をドラッグで変えると、シナリオの行も書き換わります",
+        "en": "Drag a clip's length or start time, and the script line is updated too"
+      }
+    },
+    {
+      "title": {
+        "ja": "その場で再生",
+        "en": "Play it back"
+      },
+      "body": {
+        "ja": "上のプレビューで、そのページの演出を最初から再生して確かめられます",
+        "en": "Replay the page's effects from the start in the preview above"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "open",
+      "kind": "view",
+      "view": "timeline",
+      "title": {
+        "ja": "「タイムライン」を開く",
+        "en": "Open the timeline"
+      },
+      "body": {
+        "ja": "「その他の画面」のメニューの「タイムライン」で開きます。シナリオで選んでいるページの演出が、帯で並びます",
+        "en": "Open it from Timeline in the More screens menu. It shows the effects on the page selected in the script as clips"
+      }
+    },
+    {
+      "id": "length",
+      "kind": "task",
+      "title": {
+        "ja": "演出の長さを変える",
+        "en": "Change how long an effect takes"
+      },
+      "body": {
+        "ja": "帯の右の端をドラッグすると長さ（time=）が、帯をドラッグすると始まる時刻が変わり、シナリオのその行も書き換わります",
+        "en": "Drag the right edge of a clip to change its length (time=), or drag the clip to change when it starts. The script line changes too"
+      }
+    }
+  ]
+}

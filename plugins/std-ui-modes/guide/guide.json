@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "title": {
+    "ja": "チャット風・HTML 表現パック",
+    "en": "Chat UI and HTML Presentation Pack"
+  },
+  "caption": {
+    "ja": "ゲームの会話をチャット画面で見せる",
+    "en": "Show dialogue as a message thread"
+  },
+  "images": [
+    {
+      "file": "images/overview.webp",
+      "caption": {
+        "ja": "ゲームの会話をチャット画面で見せる",
+        "en": "Show dialogue as a message thread"
+      }
+    },
+    {
+      "file": "images/game-chat.webp",
+      "caption": {
+        "ja": "チャット画面の会話",
+        "en": "A conversation in the chat screen"
+      }
+    },
+    {
+      "file": "images/cmd-layer-text.webp",
+      "caption": {
+        "ja": "@layer-text で章題を置く",
+        "en": "A chapter title with @layer-text"
+      }
+    },
+    {
+      "file": "images/getting-started.webp",
+      "caption": {
+        "ja": "Studio のはじめに",
+        "en": "Getting started in Studio"
+      }
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "ja": "チャット画面の会話",
+        "en": "Conversations in a chat screen"
+      },
+      "body": {
+        "ja": "@chat-open で開き、@chat で吹き出しを一つずつ追加します。me= に書いた人の吹き出しは右に並びます。スタンプや写真の画像も載せられ、吹き出しはバックログにも残ります",
+        "en": "Open it with @chat-open and add bubbles one by one with @chat. Bubbles from the person in me= appear on the right. Bubbles can also hold stickers and photos, and they stay in the log"
+      },
+      "image": "images/game-chat.webp"
+    },
+    {
+      "title": {
+        "ja": "HTML を画面に置く",
+        "en": "Put HTML on the screen"
+      },
+      "body": {
+        "ja": "@html と @end のあいだに書いた HTML を、前景レイヤーに置きます。カードや表のほか、クリックでラベルへジャンプするボタンも作れます。JavaScript は使えません",
+        "en": "The HTML written between @html and @end goes on the foreground layer. Besides cards and tables, you can make buttons that jump to a label when clicked. JavaScript isn't allowed"
+      }
+    },
+    {
+      "title": {
+        "ja": "文字の演出",
+        "en": "Text effects"
+      },
+      "body": {
+        "ja": "@layer-text で章題や場所の名前を前景レイヤーに置き、@motion-text で文字を一文字ずつアニメーションさせて表示します",
+        "en": "Put chapter titles or place names on the foreground layer with @layer-text, and animate text in letter by letter with @motion-text"
+      },
+      "image": "images/cmd-layer-text.webp"
+    }
+  ],
+  "steps": [
+    {
+      "id": "chat",
+      "kind": "command",
+      "title": {
+        "ja": "チャット画面で会話を見せる",
+        "en": "Show a conversation in a chat screen"
+      },
+      "body": {
+        "ja": "シナリオで選んでいる行の後ろに追加します。ユイとソウは、作品のキャラクターの名前にします",
+        "en": "It's added after the line selected in the script. Replace the two names with your own characters"
+      },
+      "code": "@chat-open ユイ me=ソウ\n@chat ユイ text=\"いまどこ？\"\n@chat ソウ text=\"駅に着いたところ\""
+    },
+    {
+      "id": "preview",
+      "kind": "task",
+      "title": {
+        "ja": "プレビューで確認",
+        "en": "Check it in the preview"
+      },
+      "body": {
+        "ja": "2 つ目の @chat の行を選ぶと、プレビューにチャット画面と吹き出しが表示されます。me= に書いた人の吹き出しは右に並びます",
+        "en": "Select the second @chat line to see the chat screen and its bubbles in the preview. Bubbles from the person in me= appear on the right"
+      }
+    },
+    {
+      "id": "close",
+      "kind": "task",
+      "title": {
+        "ja": "チャット画面を閉じる",
+        "en": "Close the chat screen"
+      },
+      "body": {
+        "ja": "会話の最後に @chat-close を追加します。閉じるまで、チャット画面は表示されたままです",
+        "en": "Add @chat-close at the end of the conversation. The chat screen stays open until you close it"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "name": "@chat-open"
+    },
+    {
+      "name": "@chat"
+    },
+    {
+      "name": "@chat-close"
+    },
+    {
+      "name": "@html"
+    },
+    {
+      "name": "@html-hide"
+    },
+    {
+      "name": "@layer-text"
+    },
+    {
+      "name": "@motion-text"
+    }
+  ]
+}

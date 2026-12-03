@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "title": {
+    "ja": "多言語翻訳ツールキット",
+    "en": "Localization and Translation Toolkit"
+  },
+  "caption": {
+    "ja": "原文と翻訳を行ごとに見比べる",
+    "en": "Review source and translated lines side by side"
+  },
+  "images": [
+    {
+      "file": "images/overview.webp",
+      "caption": {
+        "ja": "原文と翻訳を行ごとに見比べる",
+        "en": "Review source and translated lines side by side"
+      }
+    },
+    {
+      "file": "images/getting-started.webp",
+      "caption": {
+        "ja": "Studio のはじめに",
+        "en": "Getting started in Studio"
+      }
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "ja": "Studio で訳を入力",
+        "en": "Translate inside Studio"
+      },
+      "body": {
+        "ja": "本文、選択肢、話者名と、データの訳す欄が原文と並びます。原文を書き換えた行には以前の訳が添えられ、場所をクリックするとそのシナリオへ移動します",
+        "en": "Lines, choices, speaker names and translatable data fields are listed next to the source. Lines whose source changed show the earlier translation, and clicking a location takes you to that script"
+      }
+    },
+    {
+      "title": {
+        "ja": "翻訳する人と CSV や XLIFF でやり取り",
+        "en": "Exchange CSV or XLIFF files with translators"
+      },
+      "body": {
+        "ja": "書き出したファイルには、シーン、位置、前後の行、長さの目安が入ります。訳を書き込んだファイルを読み込むとき、原文が今のシナリオと違う行は保存しません",
+        "en": "Exported files include the scene, location, surrounding lines and a length guide. When you import translations, lines whose source no longer matches the script aren't saved"
+      }
+    },
+    {
+      "title": {
+        "ja": "文字数の見積もり",
+        "en": "Character counts for estimates"
+      },
+      "body": {
+        "ja": "lim i18n に --count を付けると、原文全体と、まだ訳していない分の文字数を表示します",
+        "en": "Run lim i18n with --count to see the character count of the whole source and of what's still untranslated"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "language",
+      "kind": "view",
+      "view": "project",
+      "title": {
+        "ja": "翻訳する言語を追加する",
+        "en": "Add a language to translate into"
+      },
+      "body": {
+        "ja": "「プロジェクト設定」の「翻訳」を選び、「言語を追加」で翻訳する言語を選びます",
+        "en": "In Project settings, choose Translation and pick a language from Add a language"
+      }
+    },
+    {
+      "id": "translate",
+      "kind": "task",
+      "title": {
+        "ja": "訳を入力する",
+        "en": "Enter translations"
+      },
+      "body": {
+        "ja": "まだ訳していない行が、原文と並んで表示されます。訳を入力すると lang/<言語>.json に保存されます",
+        "en": "Untranslated lines are shown next to the source. Your translations are saved to lang/<language>.json"
+      }
+    },
+    {
+      "id": "preview",
+      "kind": "task",
+      "title": {
+        "ja": "プレビューを翻訳した言語で見る",
+        "en": "Preview in the translated language"
+      },
+      "body": {
+        "ja": "言語が二つ以上あると、プレビューの下に言語を選ぶ欄が表示されます。翻訳した言語を選ぶと、プレビューがその言語に切り替わります",
+        "en": "With two or more languages, a language menu appears below the preview. Pick the translated language to switch the preview to it"
+      }
+    },
+    {
+      "id": "exchange",
+      "kind": "task",
+      "title": {
+        "ja": "翻訳する人に渡す",
+        "en": "Hand off to a translator"
+      },
+      "body": {
+        "ja": "「翻訳」の「入出力」で「CSV で書き出す」か「XLIFF で書き出す」をクリックすると、exports/translation/ に書き出されます。訳を書き込んだファイルは「翻訳を読み込む」で読み込みます",
+        "en": "Under Import and export in Translation, click Export as CSV or Export as XLIFF to save the file to exports/translation/. Load the translated file with Import translations"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "name": "lim i18n <言語>",
+      "summary": {
+        "ja": "訳のファイル（lang/<言語>.json）を今のシナリオに合わせる",
+        "en": "Update the translation file (lang/<language>.json) to match the current script"
+      }
+    },
+    {
+      "name": "--export csv|xliff --out <ファイル>",
+      "summary": {
+        "ja": "CSV か XLIFF に書き出す",
+        "en": "Export to CSV or XLIFF"
+      }
+    },
+    {
+      "name": "--untranslated",
+      "summary": {
+        "ja": "書き出すものを、まだ訳していない項目だけにする",
+        "en": "Export only untranslated entries"
+      }
+    },
+    {
+      "name": "--changed",
+      "summary": {
+        "ja": "書き出すものを、訳したあとで原文が変わった項目だけにする",
+        "en": "Export only entries whose source changed after they were translated"
+      }
+    },
+    {
+      "name": "--import <ファイル>",
+      "summary": {
+        "ja": "訳を書き込んだ CSV か XLIFF を読み込む",
+        "en": "Import a translated CSV or XLIFF file"
+      }
+    },
+    {
+      "name": "--count",
+      "summary": {
+        "ja": "見積もり用の文字数を表示する",
+        "en": "Show character counts for estimates"
+      }
+    },
+    {
+      "name": "--stamp-ids",
+      "summary": {
+        "ja": "台詞、地の文、選択肢の行に固定の行 ID を付け、原文を書き換えても訳が外れないようにする",
+        "en": "Add fixed line IDs to dialogue, narration and choice lines so translations stay attached when the source changes"
+      }
+    }
+  ]
+}

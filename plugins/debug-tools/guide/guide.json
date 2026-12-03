@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "title": {
+    "ja": "変数・ブレークポイントデバッガ",
+    "en": "Variables and Breakpoint Debugger"
+  },
+  "caption": {
+    "ja": "指定した行でプレビューを止める",
+    "en": "Pause the preview on a specific line"
+  },
+  "images": [
+    {
+      "file": "images/overview.webp",
+      "caption": {
+        "ja": "指定した行でプレビューを止める",
+        "en": "Pause the preview on a specific line"
+      }
+    },
+    {
+      "file": "images/step-variables.webp",
+      "caption": {
+        "ja": "「変数」の画面",
+        "en": "The Variables screen"
+      }
+    },
+    {
+      "file": "images/getting-started.webp",
+      "caption": {
+        "ja": "Studio のはじめに",
+        "en": "Getting started in Studio"
+      }
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "ja": "変数を一つの表で管理",
+        "en": "All variables in one table"
+      },
+      "body": {
+        "ja": "シナリオで使っている変数と初期値を、ゲーム、システム、一時に分けて並べます。初期値は表の中で編集でき、参照するのに代入する行も初期値も無い変数と、どこからも参照しない変数にはマークが付きます",
+        "en": "Variables used in your script and their initial values are listed by Game, System and Temporary. You can edit initial values in the table, and variables that are read but never set, or set but never read, are marked"
+      }
+    },
+    {
+      "title": {
+        "ja": "条件付きブレークポイント",
+        "en": "Conditional breakpoints"
+      },
+      "body": {
+        "ja": "プレビューの下の「ブレークポイント」の一覧で、止める条件を式で書けます。game.n == 1 のように @if と同じ書き方で、式が真のときだけ止まります",
+        "en": "In the Breakpoints list below the preview, you can write a condition to stop at. Write it like an @if expression, such as game.n == 1, and the preview stops only when it's true"
+      }
+    },
+    {
+      "title": {
+        "ja": "変数の名前を変更",
+        "en": "Rename variables"
+      },
+      "body": {
+        "ja": "「変数」で名前を変更すると、シナリオの参照と代入、初期値、ブレークポイントの条件もまとめて書き換えます",
+        "en": "Renaming a variable in Variables also updates where the script reads and sets it, its initial value, and breakpoint conditions"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "variables",
+      "kind": "view",
+      "view": "variables",
+      "title": {
+        "ja": "「変数」を開く",
+        "en": "Open Variables"
+      },
+      "body": {
+        "ja": "シナリオで使っている変数と初期値が、一つの表に並びます。行をクリックすると、代入する行と参照する行が表示されます",
+        "en": "The variables used in your script and their initial values are listed in one table. Click a row to see the lines that set and read it"
+      }
+    },
+    {
+      "id": "breakpoint",
+      "kind": "task",
+      "title": {
+        "ja": "ブレークポイントを付ける",
+        "en": "Add a breakpoint"
+      },
+      "body": {
+        "ja": "コード表示で行番号の左をクリックすると、プレビューがその行に来たときに止まります。ブロック表示では、行を右クリックして「ブレークポイント」を選びます",
+        "en": "In code view, click to the left of a line number and the preview stops when it reaches that line. In block view, right-click the line and choose Breakpoint"
+      }
+    },
+    {
+      "id": "step",
+      "kind": "task",
+      "title": {
+        "ja": "一つずつ進める",
+        "en": "Step through"
+      },
+      "body": {
+        "ja": "止まっている間は、プレビューの下に「一つ進める」が表示されます。クリックするとそのコマンドを実行し、次のコマンドの前でまた止まります。「一時停止」をもう一度クリックすると再開します",
+        "en": "While the preview is stopped, Step appears below it. Click it to run that command and stop again before the next one. Click Pause again to resume"
+      }
+    },
+    {
+      "id": "value",
+      "kind": "task",
+      "title": {
+        "ja": "値を変えて分岐を試す",
+        "en": "Try a branch with another value"
+      },
+      "body": {
+        "ja": "止まっている間に、右の欄の「変数」を開いて値をクリックすると、その場で書き換えられます。再開すると、その値で分岐が進みます。書き換えた値はプレビューだけのもので、ファイルには保存されません",
+        "en": "While stopped, open Variables in the right pane and click a value to change it on the spot. Resume and the story branches with that value. The change applies only to the preview and isn't saved to any file"
+      }
+    }
+  ]
+}

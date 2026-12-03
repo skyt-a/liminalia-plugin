@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "title": {
+    "ja": "ストア課金・実績・プレゼンス",
+    "en": "Store Purchases, Achievements and Presence"
+  },
+  "caption": {
+    "ja": "解除した実績をゲーム内の一覧で確認",
+    "en": "View unlocked achievements in the game"
+  },
+  "images": [
+    {
+      "file": "images/overview.webp",
+      "caption": {
+        "ja": "解除した実績をゲーム内の一覧で確認",
+        "en": "View unlocked achievements in the game"
+      }
+    },
+    {
+      "file": "images/cmd-achieve.webp",
+      "caption": {
+        "ja": "実績を解除したときの知らせ",
+        "en": "The notice when an achievement unlocks"
+      }
+    },
+    {
+      "file": "images/getting-started.webp",
+      "caption": {
+        "ja": "Studio のはじめに",
+        "en": "Getting started in Studio"
+      }
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "ja": "実績",
+        "en": "Achievements"
+      },
+      "body": {
+        "ja": "@achieve で実績を解除すると、ゲームの中で知らせ、おまけの「実績」に並べます。目標数を決めた実績は @achieve-progress で数を進めます。デスクトップ版は Steam、スマホ版は Game Center と Google Play Games の実績にも送ります",
+        "en": "Unlocking an achievement with @achieve shows a notice in the game and lists it under Achievements in Extras. For an achievement with a goal, advance the count with @achieve-progress. The desktop version also sends it to Steam, and the mobile version to Game Center and Google Play Games"
+      },
+      "image": "images/cmd-achieve.webp"
+    },
+    {
+      "title": {
+        "ja": "アプリ内課金",
+        "en": "In-app purchases"
+      },
+      "body": {
+        "ja": "@purchase で買い切りの商品を買い、買えたら system.purchases.<商品> が true になります。@restore-purchases で購入を復元します。商品は「プロジェクト設定」の「書き出し」の詳細設定にある「ストア配信とアプリ内課金」で設定します",
+        "en": "Buy a one-time product with @purchase. After a purchase, system.purchases.<product> becomes true. Restore purchases with @restore-purchases. Set up products in Stores and in-app purchases, under the advanced settings of Export in Project settings"
+      }
+    },
+    {
+      "title": {
+        "ja": "プレイ状況とアップデート",
+        "en": "Rich presence and updates"
+      },
+      "body": {
+        "ja": "@presence は、デスクトップ版で Steam につないでいるとき、プレイ中の状況を Steam のリッチプレゼンスに表示します。@check-update は、デスクトップ版でアップデートを確認し、あればプレイヤーに尋ねて更新します",
+        "en": "@presence shows what the player is doing in Steam Rich Presence when the desktop version is connected to Steam. @check-update checks for an update in the desktop version and, if there is one, asks the player and installs it"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "achievement",
+      "kind": "view",
+      "view": "project",
+      "title": {
+        "ja": "実績を作る",
+        "en": "Make an achievement"
+      },
+      "body": {
+        "ja": "「プロジェクト設定」の「おまけ」で、「実績」の「追加」から実績を作り、「名前」と「タイトル」を入力します",
+        "en": "In Project settings > Extras, add one under Achievements and fill in Name and Title"
+      }
+    },
+    {
+      "id": "achieve",
+      "kind": "command",
+      "title": {
+        "ja": "シナリオで実績を解除する",
+        "en": "Unlock it in the script"
+      },
+      "body": {
+        "ja": "first_star の部分は、作った実績の「名前」にします",
+        "en": "Replace first_star with the Name of your achievement"
+      },
+      "code": "@achieve first_star"
+    },
+    {
+      "id": "playtest",
+      "kind": "task",
+      "title": {
+        "ja": "テストプレイで確認",
+        "en": "Check it in a test play"
+      },
+      "body": {
+        "ja": "追加した行を右クリックし、「ここからテストプレイ」を選ぶと、「実績を解除しました」と表示されます（はじめて解除したときだけ）。解除した実績は、タイトル画面の「おまけ」の「実績」に並びます",
+        "en": "Right-click the added line and choose Play from here to see the Achievement unlocked notice (only the first time). Unlocked achievements are listed under Achievements in Extras on the title screen"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "title": {
+        "ja": "ストアにつながらない環境",
+        "en": "Where there's no store"
+      },
+      "body": {
+        "ja": "@purchase と @restore-purchases は、書き出したスマホ版とデスクトップ版でストアにつなぎます。ブラウザ版など、ストアにつながらない環境では「この環境では購入できません」と表示します",
+        "en": "@purchase and @restore-purchases connect to the store in exported mobile and desktop builds. Where there's no store, such as the browser version, the game shows that purchases aren't available"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "name": "@achieve",
+      "summary": {
+        "ja": "実績を解除する。知らせるのは、はじめて解除したときだけ。デスクトップ版は Steam、スマホ版は Game Center と Google Play Games の実績にも送る",
+        "en": "Unlock an achievement (a notice appears only the first time). The desktop version also sends it to Steam, and the mobile version to Game Center and Google Play Games"
+      },
+      "example": "@achieve first_star"
+    },
+    {
+      "name": "@achieve-progress",
+      "summary": {
+        "ja": "数を数える実績（目標数を決めたもの）を進める。目標数に届いたら解除し、@achieve と同じく知らせる",
+        "en": "Advance a counting achievement (one with a goal). Reaching the goal unlocks it with a notice, like @achieve"
+      },
+      "example": "@achieve-progress read_all add=1"
+    },
+    {
+      "name": "@purchase",
+      "summary": {
+        "ja": "商品を買う（スマホ版のアプリ内課金、デスクトップ版のストアの DLC など）。ストアの画面が閉じるまで待ち、買えたら system.purchases.<商品> が true になる",
+        "en": "Buy a product (in-app purchases in the mobile version, store DLC in the desktop version and so on). Waits until the store screen closes; after a purchase, system.purchases.<product> becomes true"
+      },
+      "example": "@purchase full"
+    },
+    {
+      "name": "@restore-purchases",
+      "summary": {
+        "ja": "購入を復元する（機種変更したときなど）。持っている商品の system.purchases.<商品> が true になる",
+        "en": "Restore purchases (after changing devices and so on). system.purchases.<product> becomes true for products the player owns"
+      },
+      "example": "@restore-purchases"
+    },
+    {
+      "name": "@presence",
+      "summary": {
+        "ja": "デスクトップ版で Steam につないでいるとき、プレイ中の状況を Steam のリッチプレゼンスに表示する。空の文字列を書くと表示を消す",
+        "en": "Show what the player is doing in Steam Rich Presence (in the desktop version, when connected to Steam). An empty string clears it"
+      },
+      "example": "@presence \"第一章 星を待つ丘\"",
+      "exampleEn": "@presence \"Chapter 1: Waiting for Stars\""
+    },
+    {
+      "name": "@check-update",
+      "summary": {
+        "ja": "デスクトップ版で自動アップデートを設定しているとき、アップデートを確認し、あればプレイヤーに尋ねて更新する",
+        "en": "In the desktop version with auto-update set up, check for an update and, if there is one, ask the player and install it"
+      },
+      "example": "@check-update"
+    }
+  ]
+}

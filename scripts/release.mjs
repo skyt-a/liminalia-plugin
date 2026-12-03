@@ -67,6 +67,18 @@ for (const entry of catalog.plugins) {
   if (!/^\d+\.\d+\.\d+$/.test(pkg.version) || !Number.isSafeInteger(pkg.liminalia?.api)) throw new Error(`Missing version or API: ${entry.id}`);
   const files = [file("LICENSE"), ...sourceFiles(dir, "src")];
   if (existsSync(join(dir, "README.md"))) files.push(file("README.md", readFileSync(join(dir, "README.md"))));
+  // はじめに（guide/guide.json と画像）。インストールした作品の Studio が読む。入れる前の詳細ページ用に <id>.guide.json も書く
+  let guideSha256;
+  if (existsSync(join(dir, "guide", "guide.json"))) {
+    const guideFiles = sourceFiles(dir, "guide");
+    files.push(...guideFiles);
+    const images = guideFiles.filter((f) => f.path !== "guide/guide.json").map((f) => ({ path: f.path.slice("guide/".length), base64: f.base64 }));
+    const guidePayload = encode({ schemaVersion: 1, guide: json(join(dir, "guide", "guide.json")), files: images });
+    const guideAsset = join(out, `${entry.id}.guide.json`);
+    writeFileSync(guideAsset, guidePayload);
+    guideSha256 = createHash("sha256").update(guidePayload).digest("hex");
+    console.log(`${relative(root, guideAsset)} (${guidePayload.length} bytes)`);
+  }
   if (pkg.dependencies) {
     if (entry.id !== "remote-connect") throw new Error(`Unexpected runtime dependencies: ${entry.id}`);
     await bundleServer(dir, pkg, files);
@@ -81,7 +93,7 @@ for (const entry of catalog.plugins) {
   const payload = encode({ schemaVersion: 1, files });
   const asset = join(out, `${entry.id}.limplugin.json`);
   writeFileSync(asset, payload);
-  plugins.push({ ...entry, packageName: pkg.name, version: pkg.version, entries: exports, api: pkg.liminalia.api, release, sha256: createHash("sha256").update(payload).digest("hex") });
+  plugins.push({ ...entry, packageName: pkg.name, version: pkg.version, entries: exports, api: pkg.liminalia.api, release, sha256: createHash("sha256").update(payload).digest("hex"), ...(guideSha256 ? { guideSha256 } : {}) });
   console.log(`${relative(root, asset)} (${payload.length} bytes)`);
 }
 writeFileSync(join(out, "catalog.json"), encode({ schemaVersion: 1, plugins }));

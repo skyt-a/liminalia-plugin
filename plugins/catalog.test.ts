@@ -54,4 +54,29 @@ describe("公式プラグインカタログ", () => {
       }
     }
   });
+
+  it("はじめに（guide/guide.json）を持つプラグインは、形と名前と画像が揃っている", () => {
+    // 一覧のすべてにあるか、段の種類、コマンドの例、画面の id などの詳しい検査は、
+    // エンジンの packages/studio/dev/check-plugin-guides.ts（サイトへ写す site/scripts/sync-plugin-guides.ts も通す）が行う
+    let guides = 0;
+    for (const entry of catalog.plugins) {
+      const dir = join(root, "plugins", entry.id, "guide");
+      const file = join(dir, "guide.json");
+      if (!existsSync(file)) continue;
+      guides++;
+      const guide = JSON.parse(readFileSync(file, "utf8")) as {
+        schemaVersion?: number;
+        title?: { ja?: string; en?: string };
+        steps?: unknown[];
+        images?: { file: string }[];
+        features?: { image?: string }[];
+      };
+      expect(guide.schemaVersion, `schemaVersion: ${entry.id}`).toBe(1);
+      expect(guide.title, `title: ${entry.id}`).toEqual({ ja: entry.name, en: entry.nameEn });
+      expect(guide.steps?.length ?? 0, `steps: ${entry.id}`).toBeGreaterThan(0);
+      const images = [...(guide.images ?? []).map((im) => im.file), ...(guide.features ?? []).flatMap((f) => (f.image ? [f.image] : []))];
+      for (const image of images) expect(existsSync(join(dir, image)), `missing ${image} in ${entry.id}`).toBe(true);
+    }
+    expect(guides).toBeGreaterThanOrEqual(19);
+  });
 });

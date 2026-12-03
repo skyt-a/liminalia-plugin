@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "title": {
+    "ja": "ボイス収録・一括管理",
+    "en": "Voice Production and Script Export"
+  },
+  "caption": {
+    "ja": "台詞ごとにボイスの収録状況を確認",
+    "en": "Track which lines have voice recordings"
+  },
+  "images": [
+    {
+      "file": "images/overview.webp",
+      "caption": {
+        "ja": "台詞ごとにボイスの収録状況を確認",
+        "en": "Track which lines have voice recordings"
+      }
+    },
+    {
+      "file": "images/step-open.webp",
+      "caption": {
+        "ja": "台詞ごとのボイスの一覧",
+        "en": "Voice status for each line"
+      }
+    },
+    {
+      "file": "images/getting-started.webp",
+      "caption": {
+        "ja": "Studio のはじめに",
+        "en": "Getting started in Studio"
+      }
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "ja": "台詞ごとのボイスを一覧で確認",
+        "en": "See the voice for every line"
+      },
+      "body": {
+        "ja": "台詞を話者やファイルで絞り込み、「未設定」「ファイルなし」「設定済み」に分けて並べます。行をクリックすると、シナリオのその行へ移動します",
+        "en": "Filter lines by speaker or file and sort them into Not set, File missing and Set. Click a line to go to it in the script"
+      }
+    },
+    {
+      "title": {
+        "ja": "収録用の台本を CSV で書き出す",
+        "en": "Export the recording script as CSV"
+      },
+      "body": {
+        "ja": "台詞、話者、演技のメモ、シーン、位置などを、全体、話者ごと、集計の CSV に書き出します。台詞のすぐ上の //! の行が演技のメモになります",
+        "en": "Lines, speakers, direction notes, scenes, locations and more go into CSV files: one for all lines, one per speaker, and a summary. A //! line right above a line becomes its direction note"
+      }
+    },
+    {
+      "title": {
+        "ja": "連番のボイスの番号を固定",
+        "en": "Lock numbered voices"
+      },
+      "body": {
+        "ja": "@voice-auto で鳴らす連番のボイスの番号を、台詞ごとに voice-lock.json に固定します。固定済みの番号は変えず、新しい台詞に番号を追加します",
+        "en": "Lock the numbers of @voice-auto voices per line in voice-lock.json. Locked numbers stay the same, and new lines get new numbers"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "open",
+      "kind": "view",
+      "view": "voices",
+      "title": {
+        "ja": "「ボイス」を開く",
+        "en": "Open Voices"
+      },
+      "body": {
+        "ja": "「その他の画面」のメニューの「ボイス」で開きます。台詞ごとに、ボイスが「設定済み」「未設定」「ファイルなし」のどれかを確認できます",
+        "en": "Open it from Voices in the More screens menu. It shows whether each line's voice is Set, Not set or File missing"
+      }
+    },
+    {
+      "id": "assign",
+      "kind": "task",
+      "title": {
+        "ja": "ボイスを割り当てる",
+        "en": "Assign a voice"
+      },
+      "body": {
+        "ja": "行の「選択」で素材のボイスから選ぶか、行へファイルをドロップします。何個か一度にドロップすると、行との対応を確認してから保存します",
+        "en": "Use Choose on a line to pick from your voice assets, or drop a file on the line. If you drop several files at once, you check how they match the lines before anything is saved"
+      }
+    },
+    {
+      "id": "script",
+      "kind": "cli",
+      "title": {
+        "ja": "収録用の台本を書き出す",
+        "en": "Export the recording script"
+      },
+      "body": {
+        "ja": "exports/voice-script/ に、全体、話者ごと、集計の CSV を書き出します。プロジェクト設定の「書き出し」にある「収録用の台本」からも書き出せます",
+        "en": "It writes CSV files for all lines, each speaker and a summary to exports/voice-script/. You can also export it from Recording script under Export in Project settings"
+      },
+      "code": "lim voice-script"
+    },
+    {
+      "id": "lock",
+      "kind": "cli",
+      "title": {
+        "ja": "連番のボイスの番号を固定する",
+        "en": "Lock numbered voices"
+      },
+      "body": {
+        "ja": "@voice-auto の pattern で連番のボイスを鳴らす話者がいるときに使います。固定済みの番号は変えず、新しい台詞に番号を追加します。「ボイス」の「番号を固定」でも同じことができます",
+        "en": "Use this when a speaker plays numbered voices with the pattern of @voice-auto. Locked numbers stay the same, and new lines get new numbers. Lock numbers in Voices does the same"
+      },
+      "code": "lim voice-lock"
+    }
+  ],
+  "commands": [
+    {
+      "name": "lim voice-script",
+      "summary": {
+        "ja": "収録用の台本を CSV で書き出す（既定は exports/voice-script）",
+        "en": "Export the recording script as CSV (default: exports/voice-script)"
+      }
+    },
+    {
+      "name": "--out",
+      "summary": {
+        "ja": "書き出すフォルダ",
+        "en": "Folder to write to"
+      }
+    },
+    {
+      "name": "--lang en",
+      "summary": {
+        "ja": "英語の見出しで書き出す（all.csv、summary.csv）",
+        "en": "Write English headings (all.csv, summary.csv)"
+      }
+    },
+    {
+      "name": "lim voice-lock",
+      "summary": {
+        "ja": "@voice-auto の連番を台詞ごとに固定する（voice-lock.json）",
+        "en": "Lock @voice-auto numbers per line (voice-lock.json)"
+      }
+    },
+    {
+      "name": "--runs",
+      "summary": {
+        "ja": "固定がまだ無いとき、選択肢の選び方を変えて実行する回数（既定は 8）",
+        "en": "When nothing is locked yet, how many runs with different choices (default: 8)"
+      }
+    },
+    {
+      "name": "--clear-rerecord",
+      "summary": {
+        "ja": "録り直したあとに、要再収録を解除する",
+        "en": "Clear the re-record flag after re-recording"
+      }
+    }
+  ]
+}

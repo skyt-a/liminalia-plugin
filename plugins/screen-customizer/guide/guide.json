@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "title": {
+    "ja": "画面パーツと CSS 編集",
+    "en": "Screen Parts and CSS Customizer"
+  },
+  "caption": {
+    "ja": "自作のロゴや背景でタイトル画面を作る",
+    "en": "Build a title screen with your own logo and background"
+  },
+  "images": [
+    {
+      "file": "images/overview.webp",
+      "caption": {
+        "ja": "自作のロゴや背景でタイトル画面を作る",
+        "en": "Build a title screen with your own logo and background"
+      }
+    },
+    {
+      "file": "images/step-open.webp",
+      "caption": {
+        "ja": "タイトル画面をプレビューで確認",
+        "en": "Checking the title screen in the preview"
+      }
+    },
+    {
+      "file": "images/getting-started.webp",
+      "caption": {
+        "ja": "Studio のはじめに",
+        "en": "Getting started in Studio"
+      }
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "ja": "ゲームを進めずに画面を確認",
+        "en": "Check screens without playing"
+      },
+      "body": {
+        "ja": "タイトル、セーブとロード、バックログ、エンディング画面などを、中身の入った状態でプレビューに表示します。空や長文、縦長、英語、テーマも切り替えられます",
+        "en": "Preview the title, save and load, the log, the ending screen and more with sample content filled in. You can also switch to empty or long text, portrait, English, and other themes"
+      }
+    },
+    {
+      "title": {
+        "ja": "クリックしたパーツの見た目を変える",
+        "en": "Restyle the part you click"
+      },
+      "body": {
+        "ja": "プレビューでパーツをクリックすると、そのパーツの色や文字サイズなどの欄が表示されます。テーマの値で変えられないところは、プロジェクトの CSS の欄で変えられます",
+        "en": "Click a part in the preview to show fields for its color, font size and more. What theme values can't change, you can change in the project CSS fields"
+      }
+    },
+    {
+      "title": {
+        "ja": "HTML のテンプレートで形を変える",
+        "en": "Change the layout with HTML templates"
+      },
+      "body": {
+        "ja": "CSS では変えられない並びや入れ子は、標準の画面のテンプレートをコピーして HTML で編集します。画面に JavaScript を追加することもできます",
+        "en": "For layouts CSS can't reach, copy the standard screen template and edit its HTML. You can also add JavaScript to a screen"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "open",
+      "kind": "view",
+      "view": "screens",
+      "title": {
+        "ja": "「画面パーツとCSS」を開く",
+        "en": "Open Screen parts and CSS"
+      },
+      "body": {
+        "ja": "「その他の画面」のメニューから開けます。左の一覧で画面を選ぶと、ゲームをその画面まで進めなくても、プレビューで確認できます",
+        "en": "It's in the More screens menu. Pick a screen in the list on the left to preview it without playing up to it"
+      }
+    },
+    {
+      "id": "parts",
+      "kind": "task",
+      "title": {
+        "ja": "パーツの見た目を変える",
+        "en": "Change how a part looks"
+      },
+      "body": {
+        "ja": "「パーツを選ぶ」がオンのとき、プレビューのボタンやメッセージウィンドウをクリックすると、右の欄に色や文字サイズの欄が表示されます。変更は liminalia.json の ui に保存されます",
+        "en": "With Pick parts on, click a button or the message window in the preview to show its color and font size fields on the right. Changes are saved to ui in liminalia.json"
+      }
+    },
+    {
+      "id": "template",
+      "kind": "task",
+      "title": {
+        "ja": "タイトル画面をカスタマイズする",
+        "en": "Customize the title screen"
+      },
+      "body": {
+        "ja": "一覧で「タイトル」を選び、右の欄の上の切り替えを「テンプレート」にして「この画面をカスタマイズ」をクリックします。標準のテンプレートがプロジェクトにコピーされ、右の欄で HTML を編集できます",
+        "en": "Pick Title in the list, switch the right pane to Template, and click Make this screen my own. The standard template is copied into the project and you can edit its HTML in the right pane"
+      }
+    },
+    {
+      "id": "css",
+      "kind": "task",
+      "title": {
+        "ja": "CSS を直接書く",
+        "en": "Write CSS directly"
+      },
+      "body": {
+        "ja": "右の欄の上の切り替えを「CSS」にすると、プロジェクトの CSS のファイルを直接編集できます。保存する前でも、プレビューにすぐ反映されます",
+        "en": "Switch the right pane to CSS to edit the project's CSS file directly. The preview updates even before it's saved"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "name": "lim screens copy <画面>",
+      "summary": {
+        "ja": "標準の画面のテンプレートをプロジェクトにコピーし、ui.templates に登録する",
+        "en": "Copy a standard screen template into the project and register it in ui.templates"
+      }
+    },
+    {
+      "name": "lim screens diff <画面>",
+      "summary": {
+        "ja": "プロジェクトのテンプレートと今の標準との違いを表示する",
+        "en": "Show how the project's template differs from the current standard one"
+      }
+    },
+    {
+      "name": "lim screens reset <画面>",
+      "summary": {
+        "ja": "登録を外して標準の画面に戻す（ファイルは名前を変えて残す）",
+        "en": "Unregister the template and go back to the standard screen (the files are kept under a new name)"
+      }
+    },
+    {
+      "name": "lim screens js <画面>",
+      "summary": {
+        "ja": "画面の JavaScript の雛形をテンプレートと同じ場所に置く",
+        "en": "Put a starter JavaScript file for the screen next to its template"
+      }
+    },
+    {
+      "name": "lim shot --screen <画面>",
+      "summary": {
+        "ja": "標準の画面を中身の入った状態で撮る",
+        "en": "Take a screenshot of a standard screen with sample content"
+      }
+    }
+  ]
+}

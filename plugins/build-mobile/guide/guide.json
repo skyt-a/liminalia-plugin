@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "title": {
+    "ja": "Android・iOS アプリ書き出し",
+    "en": "Android and iOS Mobile Build"
+  },
+  "caption": {
+    "ja": "Android と iOS の書き出し設定を編集",
+    "en": "Configure Android and iOS exports"
+  },
+  "images": [
+    {
+      "file": "images/overview.webp",
+      "caption": {
+        "ja": "Android と iOS の書き出し設定を編集",
+        "en": "Configure Android and iOS exports"
+      }
+    },
+    {
+      "file": "images/getting-started.webp",
+      "caption": {
+        "ja": "Studio のはじめに",
+        "en": "Getting started in Studio"
+      }
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "ja": "Android 版の書き出し",
+        "en": "Android export"
+      },
+      "body": {
+        "ja": "lim build android で APK を書き出します。--aab を付けると、Google Play に提出する App Bundle（.aab）も作ります",
+        "en": "lim build android exports an APK. Add --aab to also make an App Bundle (.aab) for Google Play"
+      }
+    },
+    {
+      "title": {
+        "ja": "iOS 版の書き出し",
+        "en": "iOS export"
+      },
+      "body": {
+        "ja": "lim build ios で Xcode のプロジェクトを作ります。--device でつないだ端末にインストールして起動し、--archive で App Store 向けの .ipa に書き出します",
+        "en": "lim build ios creates an Xcode project. --device installs and launches it on a connected device, and --archive exports an .ipa for the App Store"
+      }
+    },
+    {
+      "title": {
+        "ja": "モバイルの実績とプライバシー",
+        "en": "Mobile achievements and privacy"
+      },
+      "body": {
+        "ja": "Game Center と Google Play Games の実績は、プロジェクト設定の「モバイルの実績連携」で設定します。iOS のプライバシーマニフェストは、指定しなければ書き出すときに作ります",
+        "en": "Set up Game Center and Google Play Games achievements under Mobile achievements in Project settings. If you don't specify an iOS privacy manifest, one is made when you export"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "android-studio",
+      "kind": "link",
+      "title": {
+        "ja": "Android Studio をインストール",
+        "en": "Install Android Studio"
+      },
+      "body": {
+        "ja": "Android 版の書き出しには Android SDK と JDK を使います。Android Studio をインストールし、SDK Manager で SDK Platform（API 36）と Build-Tools をインストールします",
+        "en": "Android exports use the Android SDK and the JDK. Install Android Studio, then install SDK Platform (API 36) and Build-Tools from the SDK Manager"
+      },
+      "url": "https://developer.android.com/studio"
+    },
+    {
+      "id": "android",
+      "kind": "cli",
+      "title": {
+        "ja": "Android 版を書き出す",
+        "en": "Export the Android version"
+      },
+      "body": {
+        "ja": "書き出し先（既定は dist）の android/ に APK を書き出します。署名の鍵を設定していなければ、テスト用として開発用の鍵で署名します",
+        "en": "It writes an APK to android/ in the output folder (dist by default). If no signing key is set, it's signed with a development key for testing"
+      },
+      "code": "lim build android"
+    },
+    {
+      "id": "xcode",
+      "kind": "link",
+      "title": {
+        "ja": "Xcode をインストール（Mac）",
+        "en": "Install Xcode (Mac)"
+      },
+      "body": {
+        "ja": "iOS 版は Mac でだけ書き出せます。App Store から Xcode をインストールします。実機で試すときは、Xcode の Settings → Accounts に Apple ID を追加します",
+        "en": "iOS versions can only be exported on a Mac. Install Xcode from the App Store. To try it on a device, add your Apple ID in Xcode under Settings > Accounts"
+      },
+      "url": "https://developer.apple.com/xcode/"
+    },
+    {
+      "id": "ios",
+      "kind": "cli",
+      "title": {
+        "ja": "iOS 版を書き出す",
+        "en": "Export the iOS version"
+      },
+      "body": {
+        "ja": "書き出し先の ios/ に Xcode のプロジェクトを作ります。つないだ端末にインストールして起動するときは --device を付けます",
+        "en": "It creates an Xcode project in ios/ in the output folder. Add --device to install and launch it on a connected device"
+      },
+      "code": "lim build ios"
+    },
+    {
+      "id": "settings",
+      "kind": "view",
+      "view": "project",
+      "title": {
+        "ja": "ストアに提出する前の設定",
+        "en": "Settings before submitting to stores"
+      },
+      "body": {
+        "ja": "「プロジェクト設定」の「書き出し」で「ストア配信、署名、モバイル、Steam などの詳細設定」を開きます。「書き出しの基本設定」の「バンドル ID」と、「モバイルアプリ設定（iOS、Android）」のビルド番号と署名の設定を入力します",
+        "en": "In Project settings > Export, open \"Store, signing, mobile, Steam and advanced build settings\". Enter the Bundle ID under Basic export settings, and the build number and signing settings under Mobile app settings (iOS, Android)"
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": {
+        "ja": "Android Studio",
+        "en": "Android Studio"
+      },
+      "url": "https://developer.android.com/studio"
+    },
+    {
+      "title": {
+        "ja": "Xcode",
+        "en": "Xcode"
+      },
+      "url": "https://developer.apple.com/xcode/"
+    },
+    {
+      "title": {
+        "ja": "bundletool（Google Play の .aab）",
+        "en": "bundletool (.aab for Google Play)"
+      },
+      "url": "https://github.com/google/bundletool/releases"
+    }
+  ],
+  "notes": [
+    {
+      "title": {
+        "ja": "Google Play に提出するとき",
+        "en": "Submitting to Google Play"
+      },
+      "body": {
+        "ja": "lim build android --aab で App Bundle も作ります。bundletool と、keytool で作った署名の鍵（アップロード鍵）、「アイコン（PNG）」が必要です。鍵はプロジェクトのフォルダの外に保存します",
+        "en": "Run lim build android --aab to also make an App Bundle. You need bundletool, an upload key made with keytool, and an image in Icon (PNG). Keep the key outside the project folder"
+      }
+    },
+    {
+      "title": {
+        "ja": "App Store に提出するとき",
+        "en": "Submitting to the App Store"
+      },
+      "body": {
+        "ja": "lim build ios --archive で App Store 向けの .ipa を作ります。Apple Developer Program（有料）に登録したチームと、「アイコン（PNG）」の 1024×1024 の画像が必要です",
+        "en": "Run lim build ios --archive to make an .ipa for the App Store. You need a team enrolled in the Apple Developer Program (paid) and a 1024 x 1024 image in Icon (PNG)"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "name": "lim build android",
+      "summary": {
+        "ja": "Android 版（APK）を書き出す",
+        "en": "Export the Android version (APK)"
+      }
+    },
+    {
+      "name": "--aab",
+      "summary": {
+        "ja": "Google Play に提出する App Bundle も作る",
+        "en": "Also make an App Bundle for Google Play"
+      }
+    },
+    {
+      "name": "lim build ios",
+      "summary": {
+        "ja": "iOS 版の Xcode のプロジェクトを作る",
+        "en": "Create the Xcode project for iOS"
+      }
+    },
+    {
+      "name": "--device [端末の名前か ID]",
+      "summary": {
+        "ja": "つないだ端末にインストールして起動する（Mac）",
+        "en": "Install and launch it on a connected device (Mac)"
+      }
+    },
+    {
+      "name": "--archive",
+      "summary": {
+        "ja": "Archive を作り、.ipa に書き出す（既定は App Store 向け）",
+        "en": "Make an Archive and export an .ipa (for the App Store by default)"
+      }
+    },
+    {
+      "name": "--upload",
+      "summary": {
+        "ja": "App Store Connect にアップロードする",
+        "en": "Upload to App Store Connect"
+      }
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "title": {
+    "ja": "シネマティック演出パック",
+    "en": "Cinematic Presentation Pack"
+  },
+  "caption": {
+    "ja": "エンディングにスタッフロールを流す",
+    "en": "Roll the credits at the end of the game"
+  },
+  "images": [
+    {
+      "file": "images/overview.webp",
+      "caption": {
+        "ja": "エンディングにスタッフロールを流す",
+        "en": "Roll the credits at the end of the game"
+      }
+    },
+    {
+      "file": "images/getting-started.webp",
+      "caption": {
+        "ja": "Studio のはじめに",
+        "en": "Getting started in Studio"
+      }
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "ja": "スタッフロール",
+        "en": "Staff roll"
+      },
+      "body": {
+        "ja": "@staff-roll と @end のあいだに書いた見出しと名前を、下から上へ流します。# で始まる行が見出し、空の行が間になり、{img パス} で画像も流せます。file= で data フォルダの JSON から読み込むこともできます",
+        "en": "The headings and names written between @staff-roll and @end scroll from bottom to top. Lines starting with # are headings, empty lines add space, and {img path} shows an image. You can also load it from a JSON file in the data folder with file="
+      }
+    },
+    {
+      "title": {
+        "ja": "章タイトル",
+        "en": "Chapter titles"
+      },
+      "body": {
+        "ja": "@chapter-card で章の番号と題を画面いっぱいに表示し、@chapter-end で章の終わりを見せて暗転します。番号と題を省くと、今の章のものを使います",
+        "en": "@chapter-card shows the chapter number and title across the screen, and @chapter-end shows the end of the chapter and fades to black. If you leave out the number and title, the current chapter's are used"
+      }
+    },
+    {
+      "title": {
+        "ja": "キーフレームとレイヤーカメラ",
+        "en": "Keyframes and layer cameras"
+      },
+      "body": {
+        "ja": "@keyframe で名前を付けたアニメーションを、@kanim で立ち絵やレイヤーに付けます。@layer-camera は一つのレイヤーだけをズーム、移動、回転し、@chara-move と @chara-shake は立ち絵を動かしたり揺らしたりします",
+        "en": "Name an animation with @keyframe and apply it to a sprite or layer with @kanim. @layer-camera zooms, moves or rotates a single layer, and @chara-move and @chara-shake move or shake a sprite"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "staff-roll",
+      "kind": "command",
+      "title": {
+        "ja": "スタッフロールを流す",
+        "en": "Roll the credits"
+      },
+      "body": {
+        "ja": "シナリオで選んでいる行の後ろに追加します。見出しと名前は、作品のスタッフに書き換えます",
+        "en": "It's added after the line selected in the script. Replace the headings and names with your own staff"
+      },
+      "code": "@staff-roll time=20s bg=#000000\n# シナリオ\nユイ\n\n# 音楽\nレン\n@end"
+    },
+    {
+      "id": "playtest",
+      "kind": "task",
+      "title": {
+        "ja": "テストプレイで確認",
+        "en": "Check it in a test play"
+      },
+      "body": {
+        "ja": "@staff-roll の行を右クリックし、「ここからテストプレイ」を選ぶと、スタッフロールが流れます。クリックで終わりまで飛ばせます",
+        "en": "Right-click the @staff-roll line and choose Play from here to see the credits roll. Click to skip to the end"
+      }
+    },
+    {
+      "id": "layer-camera",
+      "kind": "command",
+      "title": {
+        "ja": "背景だけをズームする",
+        "en": "Zoom in on the background only"
+      },
+      "body": {
+        "ja": "追加した行を選ぶと、プレビューで背景だけが大きく表示されます。元に戻すときは @reset-layer-camera base を追加します",
+        "en": "Select the added line to see only the background zoomed in the preview. To reset it, add @reset-layer-camera base"
+      },
+      "code": "@layer-camera base zoom=1.2 x=80 time=2s wait=false"
+    }
+  ],
+  "commands": [
+    {
+      "name": "@staff-roll"
+    },
+    {
+      "name": "@chapter-card"
+    },
+    {
+      "name": "@chapter-end"
+    },
+    {
+      "name": "@keyframe"
+    },
+    {
+      "name": "@kanim"
+    },
+    {
+      "name": "@layer-camera"
+    },
+    {
+      "name": "@reset-layer-camera"
+    },
+    {
+      "name": "@bg-place"
+    },
+    {
+      "name": "@chara-move"
+    },
+    {
+      "name": "@chara-shake"
+    }
+  ]
+}

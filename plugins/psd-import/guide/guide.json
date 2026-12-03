@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "title": {
+    "ja": "PSD 立ち絵パーツ取り込み",
+    "en": "PSD Sprite Layer Import"
+  },
+  "caption": {
+    "ja": "PSD の目や口を立ち絵の差分に使う",
+    "en": "Use PSD eye and mouth layers as sprite parts"
+  },
+  "images": [
+    {
+      "file": "images/overview.webp",
+      "caption": {
+        "ja": "PSD の目や口を立ち絵の差分に使う",
+        "en": "Use PSD eye and mouth layers as sprite parts"
+      }
+    },
+    {
+      "file": "images/getting-started.webp",
+      "caption": {
+        "ja": "Studio のはじめに",
+        "en": "Getting started in Studio"
+      }
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "ja": "PSD をパーツに分ける",
+        "en": "Split a PSD into parts"
+      },
+      "body": {
+        "ja": "PSD や PSB のレイヤーを、目や口などのパーツの立ち絵として取り込みます",
+        "en": "Import the layers of a PSD or PSB as a sprite made of parts such as eyes and mouth"
+      }
+    },
+    {
+      "title": {
+        "ja": "差分を組み合わせで作る",
+        "en": "Build variants from parts"
+      },
+      "body": {
+        "ja": "「キャラクター」の「パーツ合成」で、パーツの組み合わせから差分を作れます",
+        "en": "Combine parts into variants in Layered parts on the Characters screen"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "psd",
+      "kind": "task",
+      "title": {
+        "ja": "PSD を用意する",
+        "en": "Prepare a PSD"
+      },
+      "body": {
+        "ja": "目、口、眉などを、パーツごとにグループに分けた PSD か PSB を用意します",
+        "en": "Prepare a PSD or PSB with eyes, mouth, brows and so on grouped by part"
+      }
+    },
+    {
+      "id": "import",
+      "kind": "cli",
+      "title": {
+        "ja": "ターミナルでインポート",
+        "en": "Import it in a terminal"
+      },
+      "body": {
+        "ja": "PSD のファイルとキャラクターを入れると、コマンドができます。絵を assets/fgimage/<キャラクター>/ に PNG で書き出し、cast.json の立ち絵セットのパーツを置き換えます",
+        "en": "Enter the PSD file and the character to build the command. It writes the images as PNG to assets/fgimage/<character>/ and replaces the parts of the sprite set in cast.json"
+      },
+      "code": "lim psd {file} {character}",
+      "inputs": [
+        {
+          "name": "file",
+          "kind": "text",
+          "label": {
+            "ja": "PSD のファイル",
+            "en": "PSD file"
+          },
+          "placeholder": "~/Desktop/yuika.psd"
+        },
+        {
+          "name": "character",
+          "kind": "character",
+          "label": {
+            "ja": "キャラクター",
+            "en": "Character"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "kind": "view",
+      "view": "cast",
+      "title": {
+        "ja": "キャラクターで確認",
+        "en": "Check it in Characters"
+      },
+      "body": {
+        "ja": "「キャラクター」で人物を選び、「パーツ合成」を開くと、PSD のレイヤーが並びます",
+        "en": "Pick the character in Characters and open Layered parts to see the PSD layers"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "name": "lim psd <ファイル> <キャラクター>",
+      "summary": {
+        "ja": "PSD のレイヤーを立ち絵のパーツとしてインポートする",
+        "en": "Import PSD layers as sprite parts"
+      }
+    },
+    {
+      "name": "--appearance",
+      "summary": {
+        "ja": "立ち絵セット（既定は default）",
+        "en": "Sprite set (default: default)"
+      }
+    },
+    {
+      "name": "--folder",
+      "summary": {
+        "ja": "絵を書き出すフォルダ",
+        "en": "Folder to write the images to"
+      }
+    }
+  ]
+}

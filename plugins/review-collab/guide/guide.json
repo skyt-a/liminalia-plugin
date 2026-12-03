@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "title": {
+    "ja": "レビューコメント・校正ツール",
+    "en": "Review Comments and Proofreading"
+  },
+  "caption": {
+    "ja": "シナリオの行にコメントを残す",
+    "en": "Leave comments on specific lines"
+  },
+  "images": [
+    {
+      "file": "images/overview.webp",
+      "caption": {
+        "ja": "シナリオの行にコメントを残す",
+        "en": "Leave comments on specific lines"
+      }
+    },
+    {
+      "file": "images/getting-started.webp",
+      "caption": {
+        "ja": "Studio のはじめに",
+        "en": "Getting started in Studio"
+      }
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "ja": "コメントをまとめて確認",
+        "en": "Review all comments in one place"
+      },
+      "body": {
+        "ja": "シナリオの行やプレビューで付けたコメントを、ファイルごとに並べます。「未解決」「解決済み」「すべて」で絞り込み、返信と解決ができます",
+        "en": "Comments left on script lines or on the preview are listed by file. Filter by Open, Resolved or All, and reply to or resolve them"
+      }
+    },
+    {
+      "title": {
+        "ja": "テスト版の指摘をインポート",
+        "en": "Import feedback from test builds"
+      },
+      "body": {
+        "ja": "テスト版のゲームで残された指摘のファイル（.liminalia-feedback.json）を「指摘をインポート…」で読み込むと、その行のコメントになります。スクリーンショットも付きます",
+        "en": "Load the feedback files left in a test build (.liminalia-feedback.json) with Import feedback…, and each piece becomes a comment on its line, with its screenshot"
+      }
+    },
+    {
+      "title": {
+        "ja": "校正用に書き出して書き戻す",
+        "en": "Export for proofreading and apply fixes"
+      },
+      "body": {
+        "ja": "lim script-export で、本文とシーンの見出しを話者名つきでテキストか HTML に書き出します。lim prose で本文だけを抜き出し、編集した本文を書き戻せます",
+        "en": "lim script-export writes the text and scene headings with speaker names as text or HTML. lim prose extracts only the text and applies your fixes back"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "comment",
+      "kind": "task",
+      "title": {
+        "ja": "行にコメントを追加",
+        "en": "Comment on a line"
+      },
+      "body": {
+        "ja": "シナリオでカーソルを置いた行に、⌘⌥M でコメントを書き、⌘Enter で保存します。プレビューの「コメント」（M）を使うと、プレビューの上の場所を選んで、スクリーンショットつきで付けられます",
+        "en": "Put the cursor on a line in the script, write a comment with ⌘⌥M, and save it with ⌘Enter. With Comment (M) on the preview, you can pick a spot on the preview and leave a comment with a screenshot"
+      }
+    },
+    {
+      "id": "open",
+      "kind": "view",
+      "view": "reviews",
+      "title": {
+        "ja": "「コメント」で確認",
+        "en": "Check it in Comments"
+      },
+      "body": {
+        "ja": "「その他の画面」のメニューの「コメント」で開きます。付けたコメントがファイルごとに並び、返信と解決ができます。「シナリオで開く」で、その行へ移動します",
+        "en": "Open it from Comments in the More screens menu. Your comments are listed by file, where you can reply to and resolve them. Open in the script takes you to the line"
+      }
+    },
+    {
+      "id": "export",
+      "kind": "cli",
+      "title": {
+        "ja": "校正用に書き出す",
+        "en": "Export for proofreading"
+      },
+      "body": {
+        "ja": "シナリオファイルごとに、本文とシーンの見出しを話者名つきで exports/script/ に書き出します。プロジェクト設定の「書き出し」にある「校正用の台本」からも書き出せます",
+        "en": "It writes the text and scene headings of each script file, with speaker names, to exports/script/. You can also export it from Script for proofreading under Export in Project settings"
+      },
+      "code": "lim script-export"
+    },
+    {
+      "id": "prose",
+      "kind": "cli",
+      "title": {
+        "ja": "本文を抜き出して編集",
+        "en": "Extract the text and edit it"
+      },
+      "body": {
+        "ja": "台詞、地の文、選択肢の文だけを prose.txt に書き出します。行の先頭の [ファイル:行 …] は変えずに本文を編集し、lim prose apply prose.txt で書き戻します。本文以外が変わった行は書き戻しません",
+        "en": "It writes only the dialogue, narration and choice text to prose.txt. Edit the text without changing the [file:line …] at the start of each line, then apply it with lim prose apply prose.txt. Lines where anything other than the text changed are not applied"
+      },
+      "code": "lim prose extract --out prose.txt"
+    }
+  ],
+  "notes": [
+    {
+      "title": {
+        "ja": "コメントの保存先",
+        "en": "Where comments are saved"
+      },
+      "body": {
+        "ja": "コメントはプロジェクトの reviews/ フォルダに保存されます。書き出したゲームには入りません",
+        "en": "Comments are saved in the reviews/ folder of the project. They are not included in exported games"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "name": "lim script-export",
+      "summary": {
+        "ja": "校正用に、本文とシーンの見出しをファイルごとに書き出す（既定は exports/script）",
+        "en": "Export the text and scene headings of each file for proofreading (default: exports/script)"
+      }
+    },
+    {
+      "name": "--format html",
+      "summary": {
+        "ja": "HTML で書き出す（既定はテキスト）",
+        "en": "Export as HTML (default: text)"
+      }
+    },
+    {
+      "name": "--lines",
+      "summary": {
+        "ja": "テキストの行の先頭に行番号を付ける",
+        "en": "Add line numbers to the text"
+      }
+    },
+    {
+      "name": "lim prose extract",
+      "summary": {
+        "ja": "台詞、地の文、選択肢の文だけを、行の位置を付けて抜き出す",
+        "en": "Extract only dialogue, narration and choice text, tagged with their lines"
+      }
+    },
+    {
+      "name": "--out",
+      "summary": {
+        "ja": "書き出すファイル（省くとターミナルに表示）",
+        "en": "File to write to (omit it to print in the terminal)"
+      }
+    },
+    {
+      "name": "lim prose apply <ファイル>",
+      "summary": {
+        "ja": "編集した本文を、本文以外が変わっていないことを確認して書き戻す",
+        "en": "Apply the edited text after checking that nothing else changed"
+      }
+    },
+    {
+      "name": "--check",
+      "summary": {
+        "ja": "書き戻さずに確認だけする",
+        "en": "Only check, without applying"
+      }
+    }
+  ]
+}

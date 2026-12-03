@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "title": {
+    "ja": "CI 自動テスト・クラッシュ解析",
+    "en": "CI Automated Testing and Crash Analysis"
+  },
+  "caption": {
+    "ja": "分岐後の選択やエンディングを自動テスト",
+    "en": "Automatically test choices and endings"
+  },
+  "images": [
+    {
+      "file": "images/overview.webp",
+      "caption": {
+        "ja": "分岐後の選択やエンディングを自動テスト",
+        "en": "Automatically test choices and endings"
+      }
+    },
+    {
+      "file": "images/getting-started.webp",
+      "caption": {
+        "ja": "Studio のはじめに",
+        "en": "Getting started in Studio"
+      }
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "ja": "選択肢とエンディングのテスト",
+        "en": "Test choices and endings"
+      },
+      "body": {
+        "ja": "選ぶ選択肢と期待する結果を .limtest のファイルに書き、lim test で画面を出さずに確認します。lim reach は、指定した行やエンディングに到達する選び方を探し、そのままテストに使える形で表示します",
+        "en": "Write the choices to pick and the results you expect in a .limtest file, and lim test checks them without opening the game screen. lim reach finds the choices that reach a line or an ending and shows them as a ready-to-use test"
+      }
+    },
+    {
+      "title": {
+        "ja": "書き出したゲームの通しテスト",
+        "en": "Playthrough test of the exported game"
+      },
+      "body": {
+        "ja": "lim playtest で、書き出したブラウザ版を「はじめから」最後まで自動で進めます。止まった位置、エラー、読み込めなかったファイルを表示し、止まった画面のスクリーンショットを残します",
+        "en": "lim playtest plays the exported browser version from New Game to the end on its own. It shows where it got stuck, errors and files that failed to load, and saves a screenshot of where it stopped"
+      }
+    },
+    {
+      "title": {
+        "ja": "クラッシュレポートの解析",
+        "en": "Crash report analysis"
+      },
+      "body": {
+        "ja": "lim crash で、クラッシュレポートのプログラムの位置を元のファイルと行に戻し、止まる前に表示したシナリオの位置と並べます。プロジェクト設定の「不具合調査用の補助データ（ソースマップ）」を「別のフォルダに保存」にして書き出しておきます",
+        "en": "lim crash maps the code locations in a crash report back to the original files and lines, next to the script position shown before the crash. Export with \"Debug helper data (source maps)\" in Project settings set to \"Save in a separate folder\""
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "reach",
+      "kind": "cli",
+      "title": {
+        "ja": "エンディングへの到達を確認",
+        "en": "Check that the endings can be reached"
+      },
+      "body": {
+        "ja": "すべてのエンディングについて、開始シナリオから到達できるかを表示します。到達できるものには、テストの書き方も表示します",
+        "en": "It shows whether each ending can be reached from the start of the game. For each one that can, it also shows how to write it as a test"
+      },
+      "code": "lim reach --endings"
+    },
+    {
+      "id": "write",
+      "kind": "file",
+      "title": {
+        "ja": "テストを書く",
+        "en": "Write a test"
+      },
+      "body": {
+        "ja": "tests/ に .limtest のファイルを作り、表示されたテストの書き方を貼り付けます。choose に選ぶ選択肢を、expect に期待する結果を書きます",
+        "en": "Create a .limtest file in tests/ and paste the test that was shown. Write the choices to pick with choose and the results you expect with expect"
+      },
+      "path": "tests/*.limtest",
+      "folder": "tests"
+    },
+    {
+      "id": "test",
+      "kind": "cli",
+      "title": {
+        "ja": "テストを実行",
+        "en": "Run the tests"
+      },
+      "body": {
+        "ja": "tests/ の .limtest をすべて実行します。期待と違えば、テストのファイルの行と、違っていた内容を表示します",
+        "en": "It runs every .limtest file in tests/. When a result differs from what you expect, it shows the line in the test file and what was different"
+      },
+      "code": "lim test"
+    },
+    {
+      "id": "playtest",
+      "kind": "cli",
+      "title": {
+        "ja": "書き出したゲームの通しテスト",
+        "en": "Run a playthrough of the exported game"
+      },
+      "body": {
+        "ja": "ブラウザ版を書き出し、「はじめから」最後まで自動で進めます。Chromium が無ければ、インストール方法を表示して止まります",
+        "en": "It exports the browser version and plays it from New Game to the end on its own. If Chromium is missing, it stops and shows how to install it"
+      },
+      "code": "lim playtest --rebuild"
+    },
+    {
+      "id": "ci",
+      "kind": "link",
+      "title": {
+        "ja": "GitHub Actions で毎回実行",
+        "en": "Run them every time with GitHub Actions"
+      },
+      "body": {
+        "ja": "テンプレートの liminalia-check.yml を、プロジェクトのリポジトリの .github/workflows/ に置きます。main への push と PR のたびに、チェック、全ルートテスト、テスト、通しテストを実行します。lim new --ci で作ったプロジェクトには、すでにあります",
+        "en": "Put the liminalia-check.yml template in .github/workflows/ of your project repository. It runs the checks, the all-routes test, the tests and the playthrough on every push to main and every pull request. Projects made with lim new --ci already have it"
+      },
+      "url": "https://github.com/skyt-a/liminalia-sdk/tree/main/templates/ci"
+    }
+  ],
+  "commands": [
+    {
+      "name": "lim test [ファイルかフォルダ]",
+      "summary": {
+        "ja": "シナリオのテスト（tests/*.limtest）を実行する",
+        "en": "Run the script tests (tests/*.limtest)"
+      }
+    },
+    {
+      "name": "--github",
+      "summary": {
+        "ja": "失敗を GitHub Actions の注釈でも表示する",
+        "en": "Also report failures as GitHub Actions annotations"
+      }
+    },
+    {
+      "name": "lim reach <ファイル#ラベル>",
+      "summary": {
+        "ja": "そのラベルや行（ファイル:行）に到達する選び方を探す",
+        "en": "Find the choices that reach a label or a line (file:line)"
+      }
+    },
+    {
+      "name": "--endings",
+      "summary": {
+        "ja": "すべてのエンディングへの到達を確認する",
+        "en": "Check whether every ending can be reached"
+      }
+    },
+    {
+      "name": "lim playtest",
+      "summary": {
+        "ja": "書き出したブラウザ版を最後まで自動で進める",
+        "en": "Play the exported browser version to the end on its own"
+      }
+    },
+    {
+      "name": "--rebuild",
+      "summary": {
+        "ja": "先にブラウザ版を書き出す",
+        "en": "Export the browser version first"
+      }
+    },
+    {
+      "name": "lim crash <ファイル.json>",
+      "summary": {
+        "ja": "クラッシュレポートの位置を元のファイルと行に戻す",
+        "en": "Map crash report locations back to the original files and lines"
+      }
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "title": {
+    "ja": "高度演出・漫画エフェクトパック",
+    "en": "Advanced Effects and Manga Pack"
+  },
+  "caption": {
+    "ja": "ゲーム画面に雪を降らせる",
+    "en": "Make snow fall in a playable scene"
+  },
+  "images": [
+    {
+      "file": "images/overview.webp",
+      "caption": {
+        "ja": "ゲーム画面に雪を降らせる",
+        "en": "Make snow fall in a playable scene"
+      }
+    },
+    {
+      "file": "images/cmd-particles.webp",
+      "caption": {
+        "ja": "@particles で雪を降らせる",
+        "en": "Snow with @particles"
+      }
+    },
+    {
+      "file": "images/cmd-light.webp",
+      "caption": {
+        "ja": "@light で光源を置く",
+        "en": "A light source with @light"
+      }
+    },
+    {
+      "file": "images/cmd-effect.webp",
+      "caption": {
+        "ja": "@effect で画面効果を掛ける",
+        "en": "A screen effect with @effect"
+      }
+    },
+    {
+      "file": "images/getting-started.webp",
+      "caption": {
+        "ja": "Studio のはじめに",
+        "en": "Getting started in Studio"
+      }
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "ja": "光と影",
+        "en": "Light and shadow"
+      },
+      "body": {
+        "ja": "@lighting で画面を暗くし、@light で光源を、@shadow と @reflection で影と映り込みを置きます",
+        "en": "Darken the scene with @lighting, then place light sources with @light and shadows and reflections with @shadow and @reflection"
+      },
+      "image": "images/cmd-light.webp"
+    },
+    {
+      "title": {
+        "ja": "天気と粒",
+        "en": "Weather and particles"
+      },
+      "body": {
+        "ja": "雨、雪、桜、光の粒、ちりを @particles で降らせます。画像を降らせることもできます",
+        "en": "Make rain, snow, cherry petals, sparkles or dust fall with @particles, or use your own image"
+      },
+      "image": "images/cmd-particles.webp"
+    },
+    {
+      "title": {
+        "ja": "漫画の演出",
+        "en": "Manga effects"
+      },
+      "body": {
+        "ja": "集中線、擬音の文字、漫符、画面効果、パラパラ漫画で、場面に勢いを付けます",
+        "en": "Add punch with speed lines, sound-effect text, emotion marks, screen effects and flipbook animation"
+      },
+      "image": "images/cmd-effect.webp"
+    }
+  ],
+  "steps": [
+    {
+      "id": "particles",
+      "kind": "command",
+      "title": {
+        "ja": "雪を降らせる",
+        "en": "Make it snow"
+      },
+      "body": {
+        "ja": "シナリオで選んでいる行の後ろに追加します",
+        "en": "It's added after the line selected in the script"
+      },
+      "code": "@particles snow wind=20 layer=front"
+    },
+    {
+      "id": "preview",
+      "kind": "task",
+      "title": {
+        "ja": "プレビューで確認",
+        "en": "Check it in the preview"
+      },
+      "body": {
+        "ja": "追加した行を選ぶと、プレビューに雪が降ります",
+        "en": "Select the added line and snow falls in the preview"
+      }
+    },
+    {
+      "id": "stop",
+      "kind": "task",
+      "title": {
+        "ja": "止める",
+        "en": "Stop it"
+      },
+      "body": {
+        "ja": "@particles-off で止めます。止めるときも、降らせたときの名前（snow など）で選べます",
+        "en": "Stop it with @particles-off. You can name the one to stop, such as snow"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "name": "@lighting"
+    },
+    {
+      "name": "@light"
+    },
+    {
+      "name": "@particles"
+    },
+    {
+      "name": "@speedlines"
+    },
+    {
+      "name": "@burst"
+    },
+    {
+      "name": "@emote"
+    },
+    {
+      "name": "@effect"
+    },
+    {
+      "name": "@flipbook"
+    }
+  ]
+}

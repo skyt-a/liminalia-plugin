@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "title": {
+    "ja": "探索・図鑑・HUD パック",
+    "en": "Adventure, Codex and HUD Pack"
+  },
+  "caption": {
+    "ja": "背景をクリックして手がかりを調べる",
+    "en": "Click the scene to investigate a clue"
+  },
+  "images": [
+    {
+      "file": "images/overview.webp",
+      "caption": {
+        "ja": "背景をクリックして手がかりを調べる",
+        "en": "Click the scene to investigate a clue"
+      }
+    },
+    {
+      "file": "images/getting-started.webp",
+      "caption": {
+        "ja": "Studio のはじめに",
+        "en": "Getting started in Studio"
+      }
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "ja": "調べる",
+        "en": "Investigate"
+      },
+      "body": {
+        "ja": "背景の上の場所を選ばせ、そのシーンを呼びます。必要な場所を調べ終えると先へ進みます",
+        "en": "Let the player pick places on the background and call a scene for each. The story moves on once the required places are checked"
+      }
+    },
+    {
+      "title": {
+        "ja": "地図で選ぶ",
+        "en": "Choose on a map"
+      },
+      "body": {
+        "ja": "地図の地点を選ぶと名前と絵と説明が出て、行き先を決められます",
+        "en": "Pick a point on a map to see its name, picture and description, then choose where to go"
+      }
+    },
+    {
+      "title": {
+        "ja": "図鑑と HUD",
+        "en": "Codex and HUD"
+      },
+      "body": {
+        "ja": "集めた手がかりや人物を図鑑で読み返せます。プレイ中に出したままにするボタンや文字も置けます",
+        "en": "Players can reread clues and characters in the codex. You can also keep buttons and text on screen during play"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "places",
+      "kind": "view",
+      "view": "data-investigation",
+      "title": {
+        "ja": "調べる場所を作る",
+        "en": "Make places to investigate"
+      },
+      "body": {
+        "ja": "左の欄の「データ」の「調べる場所」で、背景と調べる場所、それぞれで呼ぶシーンを決めます",
+        "en": "In Data > Investigation on the left, set the background, the places to click, and the scene each place calls"
+      }
+    },
+    {
+      "id": "investigate",
+      "kind": "command",
+      "title": {
+        "ja": "シナリオに追加して確認",
+        "en": "Add it to the script and try it"
+      },
+      "body": {
+        "ja": "room の部分は、調べる場所の ID にします",
+        "en": "Replace room with the ID of your place to investigate"
+      },
+      "code": "@investigate room"
+    },
+    {
+      "id": "codex",
+      "kind": "view",
+      "view": "data-codex",
+      "title": {
+        "ja": "図鑑を作る",
+        "en": "Make a codex"
+      },
+      "body": {
+        "ja": "「データ」の「図鑑」で項目を作り、@codex-unlock で開きます",
+        "en": "Make entries in Data > Codex and unlock them with @codex-unlock"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "name": "@investigate"
+    },
+    {
+      "name": "@investigate-reset"
+    },
+    {
+      "name": "@map-choice"
+    },
+    {
+      "name": "@codex"
+    },
+    {
+      "name": "@codex-unlock"
+    },
+    {
+      "name": "@hud-button"
+    },
+    {
+      "name": "@hud-text"
+    }
+  ],
+  "data": [
+    "data/investigation.json",
+    "data/codex.json"
+  ]
+}
