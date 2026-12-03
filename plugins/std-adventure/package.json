@@ -1,6 +1,6 @@
 {
   "name": "liminalia-std-adventure",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "探索パート（@investigate）、マップ選択（@map-choice）、図鑑（@codex）、常設 HUD（@hud-button / @hud-text）を有効化する公式プラグイン。",

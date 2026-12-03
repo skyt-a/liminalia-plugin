@@ -1,6 +1,6 @@
 {
   "name": "liminalia-voice-production",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Studio の「ボイス」管理画面と、収録用 CSV 台本・ボイス番号固定（lim voice-script / lim voice-lock）を有効化する公式プラグイン。",

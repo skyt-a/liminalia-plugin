@@ -1,6 +1,6 @@
 {
   "name": "liminalia-remote-connect",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "description": "Cloudflare Access を使う任意の Studio 外部接続プラグイン",

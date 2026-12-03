@@ -1,6 +1,6 @@
 {
   "name": "liminalia-std-fx",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "ライティング、パーティクル、集中線・擬音、漫符、画面効果シェーダー、パラパラ漫画を有効化する公式プラグイン。",

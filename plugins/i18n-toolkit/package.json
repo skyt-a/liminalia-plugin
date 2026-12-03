@@ -1,6 +1,6 @@
 {
   "name": "liminalia-i18n-toolkit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Studio の翻訳タブ・プレビュー言語切替と、多言語管理コマンド（lim i18n）を有効化する公式プラグイン。",

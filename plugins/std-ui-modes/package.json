@@ -1,6 +1,6 @@
 {
   "name": "liminalia-std-ui-modes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "チャット風会話表示、HTML 埋め込み、レイヤー文字、モーションテキストを有効化する公式プラグイン。",

@@ -1,6 +1,6 @@
 {
   "name": "liminalia-screen-customizer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Studio の「画面パーツと CSS」画面とテンプレート管理コマンド（lim screens）を有効化する公式プラグイン。",

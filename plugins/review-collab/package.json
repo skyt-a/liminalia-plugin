@@ -1,6 +1,6 @@
 {
   "name": "liminalia-review-collab",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Studio の「コメント」画面と、校正用テキスト抽出・台本書き出し（lim prose / lim script-export）を有効化する公式プラグイン。",
