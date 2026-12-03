@@ -18,7 +18,6 @@
 
 | プラグイン | 分類 | 主な用途 |
 | --- | --- | --- |
-| [AI 相談](plugins/ai) | AI | シナリオ執筆中にローカルの AI エージェントへ相談 |
 | [タイムライン編集](plugins/studio-timeline) | 制作画面 | 演出の開始タイミングと長さをドラッグで調整 |
 | [ボイス収録・一括管理](plugins/voice-production) | 制作画面 | ボイス一括管理画面、`lim voice-script`、`lim voice-lock` |
 | [レビューコメント・校正ツール](plugins/review-collab) | 制作画面 | レビューコメント画面、`lim prose`、`lim script-export` |

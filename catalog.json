@@ -1,16 +1,6 @@
 {
   "plugins": [
     {
-      "id": "ai",
-      "name": "AI 相談",
-      "nameEn": "AI consultation",
-      "description": "Studio に「AI」タブ（複数エージェントへの並列依頼・差分確認・比較プレイ）とシナリオ画面の「AI 相談」欄を有効化します。このコンピューターの AI エージェント（Claude Code、Codex、Antigravity など）を入れてログインしておきます。",
-      "descriptionEn": "Enables the AI tab (parallel agent tasks, diffs, side-by-side play) and the AI consultation pane in Studio. Install and sign in to local AI agents (Claude Code, Codex, Antigravity, etc.) first.",
-      "category": "ai",
-      "scope": "tool",
-      "tags": ["AI", "相談", "推敲", "執筆支援", "Claude", "Codex", "Gemini", "consultation", "writing"]
-    },
-    {
       "id": "live2d",
       "name": "Live2D",
       "nameEn": "Live2D",
