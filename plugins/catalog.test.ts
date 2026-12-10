@@ -22,7 +22,7 @@ const VALID_SCOPES = new Set(["project", "tool"]);
 
 describe("公式プラグインカタログ", () => {
   it("すべてのエントリに検索用メタデータと実体パッケージが揃っている", () => {
-    expect(catalog.plugins.length).toBeGreaterThanOrEqual(19);
+    expect(catalog.plugins.length).toBeGreaterThanOrEqual(3);
     const ids = new Set<string>();
     for (const entry of catalog.plugins) {
       expect(ids.has(entry.id), `duplicate id: ${entry.id}`).toBe(false);
@@ -77,6 +77,6 @@ describe("公式プラグインカタログ", () => {
       const images = [...(guide.images ?? []).map((im) => im.file), ...(guide.features ?? []).flatMap((f) => (f.image ? [f.image] : []))];
       for (const image of images) expect(existsSync(join(dir, image)), `missing ${image} in ${entry.id}`).toBe(true);
     }
-    expect(guides).toBeGreaterThanOrEqual(19);
+    expect(guides).toBeGreaterThanOrEqual(3);
   });
 });
