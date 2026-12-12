@@ -31,7 +31,8 @@ async function bundleServer(dir, pkg, files) {
     platform: "node",
     format: "esm",
     target: "node22",
-    external: ["@liminalia/sdk/*"],
+    // follow-redirects の任意のログ出力は、親フォルダにある開発用の debug を同梱しない。
+    external: ["@liminalia/sdk/*", "debug"],
     banner: { js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);' },
     legalComments: "inline",
     metafile: true,
@@ -40,6 +41,7 @@ async function bundleServer(dir, pkg, files) {
   files.push(file("dist/studio-server.mjs", result.outputFiles[0].contents));
   const packages = new Set();
   for (const input of Object.keys(result.metafile.inputs)) {
+    if (input.startsWith("../")) throw new Error(`Bundle input outside the plugin repository: ${input}`);
     const matches = [...input.matchAll(/(?:^|\/)node_modules\/((?:@[^/]+\/)?[^/]+)/g)];
     const match = matches.at(-1);
     if (match) packages.add(input.slice(0, match.index + match[0].length));
